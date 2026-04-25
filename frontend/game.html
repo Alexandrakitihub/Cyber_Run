@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Run — Misiune Activă</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+
+  <!-- Canvas principal -->
+  <canvas id="roadCanvas"></canvas>
+
+  <!-- ══════════════════════════════════════════════════
+       HUD
+  ══════════════════════════════════════════════════ -->
+  <div class="hud">
+    <div class="hud-left">
+      <span class="hud-label">AGENT</span>
+      <span class="hud-value" id="playerNameDisplay">CyberBot</span>
+    </div>
+    <div class="hud-center">
+      <span class="hud-label">OBSTACOL</span>
+      <span class="hud-value hud-counter" id="questionCounter">1 / 15</span>
+    </div>
+    <div class="hud-right">
+      <div id="shieldStatus" class="shield-hud">
+        🛡️ <span class="shield-inactive">Fără Scut</span>
+      </div>
+      <div class="score-hud">
+        <span class="hud-label">SCOR</span>
+        <span class="hud-value score-value" id="scoreDisplay">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       COUNTDOWN
+  ══════════════════════════════════════════════════ -->
+  <div class="countdown-overlay" id="countdownOverlay">
+    <div class="countdown-content">
+      <p class="countdown-label">MISIUNEA ÎNCEPE ÎN</p>
+      <div class="countdown-number pulse-anim" id="countdownNumber">3</div>
+      <p class="countdown-sub">Pregătește-te, Agent!</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       ECRAN REGULI — apare la start, dispare la click
+  ══════════════════════════════════════════════════ -->
+  <div id="rulesScreen" class="rules-screen" style="display:none">
+    <div class="rules-card">
+      <h2 class="rules-card-title">⚡ CUM FUNCȚIONEAZĂ</h2>
+
+      <div class="rules-steps">
+        <div class="rule-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Avatarul aleargă automat</strong> pe cele 3 benzi ale drumului digital.
+          </div>
+        </div>
+        <div class="rule-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            La fiecare <strong>obstacol</strong>, avatarul încetinește și se oprește.
+            Pe ecran apare <strong>situația de securitate</strong> și cele 3 variante de răspuns.
+          </div>
+        </div>
+        <div class="rule-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Alege răspunsul</strong> apăsând pe unul dintre cele 3 butoane de bandă.
+            Poți folosi și tastele <kbd>←</kbd> <kbd>→</kbd> sau <kbd>A</kbd> <kbd>D</kbd>.
+          </div>
+        </div>
+        <div class="rule-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <span class="tag-correct">✅ Corect</span> — avatarul <strong>ocolește</strong> obstacolul și primești puncte maxime.<br>
+            <span class="tag-partial">⚠️ Parțial</span> — avatarul <strong>sare</strong> peste obstacol cu puncte reduse.<br>
+            <span class="tag-wrong">❌ Greșit</span> — <strong>coliziune!</strong> Dacă ai un scut, ești salvat; altfel Game Over.
+          </div>
+        </div>
+        <div class="rule-step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            După fiecare decizie primești un <strong>feedback educațional</strong>. Citește-l cu atenție!
+          </div>
+        </div>
+      </div>
+
+      <div class="rules-tips">
+        <span>🛡️ Răspunsurile corecte pot aduce un <strong>scut de protecție</strong></span>
+        <span>📚 Există <strong>15 obstacole</strong> de trecut</span>
+      </div>
+
+      <button class="btn-start-mission" onclick="dismissRules()">
+        ▶ &nbsp; PORNEȘTE MISIUNEA
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       OVERLAY DECIZIE — apare când avatarul s-a oprit
+       Situația sus, cele 3 benzi jos
+  ══════════════════════════════════════════════════ -->
+  <div id="decisionOverlay" class="decision-overlay" style="display:none">
+
+    <!-- Situația (sus) -->
+    <div class="decision-situation">
+      <div class="sit-header">
+        <span id="sit-icon" class="sit-icon">🔐</span>
+        <span id="sit-cat"  class="sit-cat">Securitate</span>
+        <span class="sit-badge">SITUAȚIE CRITICĂ</span>
+      </div>
+      <p id="sit-text" class="sit-text">Se încarcă...</p>
+    </div>
+
+    <!-- Cele 3 butoane de bandă (jos) -->
+    <div class="lane-choices">
+      <button id="lane-btn-0" class="lane-choice-btn">
+        <span id="lane-lbl-0" class="lane-lbl">← STÂNGA</span>
+        <span id="lane-txt-0" class="lane-txt">Răspuns stânga</span>
+      </button>
+      <button id="lane-btn-1" class="lane-choice-btn lane-choice-center">
+        <span id="lane-lbl-1" class="lane-lbl">▲ CENTRU</span>
+        <span id="lane-txt-1" class="lane-txt">Răspuns centru</span>
+      </button>
+      <button id="lane-btn-2" class="lane-choice-btn">
+        <span id="lane-lbl-2" class="lane-lbl">DREAPTA →</span>
+        <span id="lane-txt-2" class="lane-txt">Răspuns dreapta</span>
+      </button>
+    </div>
+
+    <!-- Hint taste -->
+    <p class="key-hint">Taste: <kbd>←</kbd> <kbd>→</kbd> &nbsp;|&nbsp; sau click pe buton</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       FEEDBACK EDUCAȚIONAL
+  ══════════════════════════════════════════════════ -->
+  <div class="feedback-panel hidden" id="feedbackPanel">
+    <div class="feedback-content">
+      <h3 class="feedback-title" id="feedbackTitle">Feedback</h3>
+      <div class="feedback-points hidden" id="feedbackPoints"></div>
+      <div class="feedback-explanation">
+        <p class="feedback-text" id="feedbackText"></p>
+      </div>
+      <button class="btn-continue" id="continueBtn" onclick="continuePlaying()">
+        Continuă ▶
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       ECRAN FINAL
+  ══════════════════════════════════════════════════ -->
+  <div class="game-over-screen hidden" id="gameOverScreen">
+    <div class="game-over-content">
+      <h2 class="game-over-title" id="gameOverTitle">Misiune Terminată</h2>
+      <div class="final-score-display">
+        <span class="final-score-label">SCOR FINAL</span>
+        <span class="final-score-value" id="finalScore">0</span>
+      </div>
+      <div class="game-over-message" id="gameOverMessage"></div>
+
+      <!-- Feedback personalizat puncte forte -->
+      <div id="strongPoints" class="feedback-personal feedback-strong" style="display:none"></div>
+
+      <!-- Feedback personalizat zone de imbunatatit -->
+      <div id="weakPoints" class="feedback-personal feedback-weak" style="display:none"></div>
+
+      <div class="leaderboard-section">
+        <h3 class="lb-title">🏆 CLASAMENT GLOBAL</h3>
+        <div class="leaderboard-list" id="leaderboardList">
+          <p class="loading-text">Se încarcă...</p>
+        </div>
+      </div>
+      <div class="final-buttons">
+        <button class="btn-restart" onclick="restartGame()">🔄 Joacă Din Nou</button>
+        <button class="btn-menu"    onclick="goToMenu()">🏠 Meniu Principal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificări -->
+  <div class="notification" id="notification"></div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/road.js"></script>
+  <script src="js/game.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,423 @@
+/* ============================================================
+   style.css - Stiluri Globale și Pagina de Start (v3 - clean)
+============================================================ */
+
+:root {
+  --color-bg-deep:      #020916;
+  --color-bg-secondary: #030f26;
+  --color-bg-card:      #041429;
+  --color-border:       #0a2a5e;
+
+  --color-primary:   #00d4ff;
+  --color-secondary: #0055ff;
+  --color-accent:    #7b2fff;
+  --color-success:   #00cc66;
+  --color-warning:   #ffa500;
+  --color-danger:    #ff3333;
+  --color-partial:   #ffcc00;
+
+  --color-text:       #d8eaf8;
+  --color-text-muted: #4a7fa8;
+
+  --font-title: 'Orbitron', monospace;
+  --font-body:  'Exo 2', sans-serif;
+
+  --border-radius: 12px;
+  --transition:    all 0.3s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-deep);
+  color: var(--color-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Canvas-ul de fundal — păstrat dar cu opacitate redusă */
+.bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;   /* particule discrete, nu agresive */
+}
+
+.hidden { display: none !important; }
+
+/* ════════════════════════════════════════════════════════════
+   PAGINA DE START
+════════════════════════════════════════════════════════════ */
+
+.start-container {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ─── LOGO ───────────────────────────────────────────────── */
+.logo-section { text-align: center; padding-top: 20px; }
+
+.logo-robot {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* Cap robot */
+.robot-head {
+  width: 80px; height: 65px;
+  background: linear-gradient(135deg, #0a3a6e, #0d2a4e);
+  border: 2px solid #1a5a9e;
+  border-radius: 15px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.robot-antenna {
+  position: absolute;
+  top: -16px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 16px;
+  background: #1a6aae;
+  border-radius: 2px;
+}
+.robot-antenna::after {
+  content: '';
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 9px; height: 9px;
+  background: var(--color-primary);
+  border-radius: 50%;
+}
+
+.robot-eye {
+  width: 18px; height: 18px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  animation: blink 5s ease-in-out infinite;
+}
+.eye-pupil {
+  width: 8px; height: 8px;
+  background: #020916;
+  border-radius: 50%;
+}
+
+@keyframes blink {
+  0%, 44%, 56%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.1); }
+}
+
+.robot-mouth {
+  position: absolute;
+  bottom: 10px; left: 50%;
+  transform: translateX(-50%);
+  width: 28px; height: 5px;
+  background: #1a6aae;
+  border-radius: 3px;
+}
+
+/* Corp robot */
+.robot-body {
+  width: 70px; height: 58px;
+  background: linear-gradient(135deg, #0a3a6e, #0d2a4e);
+  border: 2px solid #1a4a8e;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.robot-chest-light {
+  width: 18px; height: 18px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.robot-panel { display: flex; gap: 5px; }
+.panel-dot   { width: 8px; height: 8px; border-radius: 50%; opacity: 0.8; }
+.panel-dot:nth-child(1) { background: var(--color-primary); }
+.panel-dot:nth-child(2) { background: var(--color-success); }
+.panel-dot:nth-child(3) { background: var(--color-warning); }
+
+/* Brațe + picioare */
+.robot-arms { display: flex; gap: 80px; margin-top: -48px; }
+.robot-arm  { width: 14px; height: 43px; background: #0a3a6e; border: 1px solid #1a4a8e; border-radius: 7px; }
+
+.robot-legs { display: flex; gap: 14px; margin-top: 2px; }
+.robot-leg  { width: 22px; height: 34px; background: #0a3a6e; border: 1px solid #1a4a8e; border-radius: 8px 8px 11px 11px; }
+
+.robot-shield-deco {
+  position: absolute;
+  top: -4px; right: -22px;
+  font-size: 22px;
+}
+
+/* ─── TITLU ──────────────────────────────────────────────── */
+.game-title {
+  font-family: var(--font-title);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: 8px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.title-cyber {
+  display: block;
+  color: var(--color-primary);
+}
+.title-run {
+  display: block;
+  color: #ffffff;
+  letter-spacing: 22px;
+}
+
+.game-subtitle {
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+/* ─── CARD POVESTE ───────────────────────────────────────── */
+.story-section { width: 100%; max-width: 700px; }
+
+.story-card {
+  background: rgba(4, 20, 41, 0.92);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--border-radius);
+  padding: 22px 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Linia de scanare eliminată — era .story-card::before */
+
+.story-title {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  color: var(--color-primary);
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.story-text {
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+.story-text:last-child { margin-bottom: 0; }
+.highlight-text { color: var(--color-primary); font-weight: 600; }
+
+/* ─── INPUT NUME ─────────────────────────────────────────── */
+.player-setup { width: 100%; max-width: 480px; text-align: center; }
+
+.setup-title {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.input-group   { display: flex; flex-direction: column; gap: 10px; }
+.input-label   { font-size: 0.82rem; color: var(--color-text-muted); text-align: left; }
+
+.player-input {
+  width: 100%;
+  padding: 13px 20px;
+  background: rgba(4, 20, 41, 0.9);
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-primary);
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.25s;
+}
+.player-input:focus         { border-color: var(--color-primary); }
+.player-input.input-error   { border-color: var(--color-danger); animation: shake 0.3s ease 3; }
+.player-input::placeholder  { color: var(--color-text-muted); font-size: 0.82rem; letter-spacing: 1px; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-7px); }
+  75%       { transform: translateX(7px); }
+}
+
+/* ─── STATUS SERVER ──────────────────────────────────────── */
+.server-status  { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; color: var(--color-text-muted); }
+.status-dot     { width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-muted); flex-shrink: 0; }
+.status-dot.online  { background: var(--color-success); }
+.status-dot.offline { background: var(--color-danger); }
+
+/* ─── BUTOANE START ──────────────────────────────────────── */
+.start-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+.btn-start {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 46px;
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-start:hover  { transform: translateY(-2px); opacity: 0.92; }
+.btn-start:active { transform: translateY(0) scale(0.98); }
+.btn-icon         { font-size: 1.2rem; }
+
+.btn-rules {
+  padding: 9px 22px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-rules:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+/* ─── REGULI ─────────────────────────────────────────────── */
+.rules-panel {
+  width: 100%; max-width: 700px;
+  background: rgba(4, 20, 41, 0.95);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 28px;
+  animation: slide-down 0.3s ease;
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.rules-title {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  color: var(--color-primary);
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.rule-item {
+  display: flex; gap: 11px; align-items: flex-start;
+  padding: 11px;
+  background: rgba(10, 42, 94, 0.25);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 212, 255, 0.08);
+}
+.rule-icon          { font-size: 1.4rem; flex-shrink: 0; }
+.rule-item strong   { display: block; color: var(--color-primary); font-size: 0.82rem; margin-bottom: 3px; }
+.rule-item p        { font-size: 0.78rem; color: var(--color-text-muted); line-height: 1.4; }
+
+.rules-total {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  padding-top: 13px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ─── PREVIEW CLASAMENT ──────────────────────────────────── */
+.preview-leaderboard { width: 100%; max-width: 480px; }
+
+.lb-preview-title {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.preview-lb-list {
+  background: rgba(4, 20, 41, 0.8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.preview-score-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.83rem;
+}
+.preview-score-item:last-child { border-bottom: none; }
+.preview-rank  { font-size: 1rem; min-width: 28px; }
+.preview-name  { flex: 1; font-weight: 600; color: var(--color-text); }
+.preview-pts   { font-family: var(--font-title); font-size: 0.78rem; color: var(--color-primary); }
+.preview-status { font-size: 0.88rem; }
+
+.no-scores, .loading-text {
+  text-align: center; padding: 18px;
+  color: var(--color-text-muted); font-size: 0.83rem;
+}
+
+/* ─── TRANZIȚII PAGINĂ ───────────────────────────────────── */
+.fade-out { animation: fade-out 0.4s ease forwards; }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.fade-in  { animation: fade-in  0.4s ease forwards; }
+@keyframes fade-in  { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 600px) {
+  .rules-grid { grid-template-columns: 1fr; }
+  .game-title { font-size: 2.8rem; }
+  .btn-start  { padding: 14px 28px; font-size: 0.88rem; }
+}

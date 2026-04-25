@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport = face pagina responsive pe mobil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Run - Joc de Securitate Cibernetică</title>
+  
+  <!-- Importăm fontul Orbitron (futuristic) și Exo 2 de pe Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Foaia de stil principală -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CANVAS PENTRU ANIMAȚIA DE FUNDAL (PARTICULE DIGITALE)
+  ═══════════════════════════════════════════════════════════ -->
+  <!-- Canvas = suprafață de desenare cu JavaScript -->
+  <canvas id="startCanvas" class="bg-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CONȚINUTUL PRINCIPAL AL PAGINII DE START
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="start-container">
+
+    <!-- LOGO ȘI TITLU -->
+    <div class="logo-section">
+      <!-- Avatar robot - creat cu CSS/SVG, fără imagini externe -->
+      <div class="logo-robot">
+        <!-- Capul robotului -->
+        <div class="robot-head">
+          <div class="robot-eye left-eye">
+            <div class="eye-pupil"></div>
+          </div>
+          <div class="robot-eye right-eye">
+            <div class="eye-pupil"></div>
+          </div>
+          <div class="robot-mouth"></div>
+          <div class="robot-antenna"></div>
+        </div>
+        <!-- Corpul robotului -->
+        <div class="robot-body">
+          <div class="robot-chest-light"></div>
+          <div class="robot-panel">
+            <div class="panel-dot"></div>
+            <div class="panel-dot"></div>
+            <div class="panel-dot"></div>
+          </div>
+        </div>
+        <!-- Brațele robotului -->
+        <div class="robot-arms">
+          <div class="robot-arm left-arm"></div>
+          <div class="robot-arm right-arm"></div>
+        </div>
+        <!-- Picioarele robotului -->
+        <div class="robot-legs">
+          <div class="robot-leg left-leg"></div>
+          <div class="robot-leg right-leg"></div>
+        </div>
+        <!-- Scut decorativ -->
+        <div class="robot-shield-deco">🛡️</div>
+      </div>
+
+      <!-- Titlul jocului cu efect glitch -->
+      <h1 class="game-title">
+        <span class="title-cyber">CYBER</span>
+        <span class="title-run">RUN</span>
+      </h1>
+      <p class="game-subtitle">Antrenament de Securitate Cibernetică</p>
+    </div>
+
+    <!-- POVESTEA JOCULUI -->
+    <div class="story-section">
+      <div class="story-card">
+        <h2 class="story-title">⚡ MISIUNEA TA</h2>
+        <p class="story-text">
+          Rețeaua corporativă a fost infiltrată de un grup de hackeri sofisticați. 
+          Tu ești <strong>CyberBot-7</strong>, ultimul agent de securitate activ în sistem.
+        </p>
+        <p class="story-text">
+          Aleargă prin coridoarele digitale ale rețelei, evitând capcanele cibernetice 
+          și luând decizii critice la fiecare intersecție. Greșelile îți pot fi fatale!
+        </p>
+        <p class="story-text highlight-text">
+          🎯 <strong>Scopul:</strong> Parcurge toate cele 15 puncte de control și demonstrează 
+          că știi să te protejezi în mediul digital!
+        </p>
+      </div>
+    </div>
+
+    <!-- FORMULARUL DE INTRODUCERE NUME -->
+    <div class="player-setup">
+      <h3 class="setup-title">Identificare Agent</h3>
+      <!-- Nu folosim <form> pentru a evita submit-ul implicit -->
+      <div class="input-group">
+        <!-- label for="playerId" = la click pe label, se focusează input-ul -->
+        <label for="playerName" class="input-label">Numele tău de cod:</label>
+        <input 
+          type="text" 
+          id="playerName" 
+          class="player-input" 
+          placeholder="Ex: CyberHero99"
+          maxlength="30"     
+          autocomplete="off" 
+        >
+        <!-- Indicator de status server -->
+        <div id="serverStatus" class="server-status">
+          <span class="status-dot"></span>
+          <span class="status-text">Verificare server...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUTONUL DE START + REGULILE -->
+    <div class="start-actions">
+      <!-- onclick apelează funcția JavaScript la click -->
+      <button class="btn-start" onclick="startGame()">
+        <span class="btn-icon">▶</span>
+        <span class="btn-text">PORNEȘTE MISIUNEA</span>
+      </button>
+
+      <!-- Buton pentru afișarea regulilor (toggle) -->
+      <button class="btn-rules" onclick="toggleRules()">
+        📋 Regulile Jocului
+      </button>
+    </div>
+
+    <!-- PANOUL CU REGULILE (ascuns inițial) -->
+    <!-- hidden = display: none prin CSS -->
+    <div class="rules-panel hidden" id="rulesPanel">
+      <h3 class="rules-title">📋 Cum să joci</h3>
+      <div class="rules-grid">
+        <div class="rule-item">
+          <span class="rule-icon">🏃</span>
+          <div>
+            <strong>Aleargă automat</strong>
+            <p>CyberBot-7 aleargă singur prin rețeaua digitală. Tu controlezi deciziile!</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🔀</span>
+          <div>
+            <strong>Intersecții critice</strong>
+            <p>La fiecare intersecție apar 3 opțiuni de răspuns la o situație de securitate.</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">✅</span>
+          <div>
+            <strong>Răspuns corect</strong>
+            <p>+10-20 puncte + posibil un 🛡️ Scut care te protejează de o greșeală.</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">⚠️</span>
+          <div>
+            <strong>Răspuns parțial</strong>
+            <p>+3-8 puncte. Nu e greșit, dar nu e nici cel mai sigur!</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">❌</span>
+          <div>
+            <strong>Răspuns greșit</strong>
+            <p>GAME OVER! (Dacă ai scut, ești salvat o singură dată!)</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🎓</span>
+          <div>
+            <strong>Feedback educațional</strong>
+            <p>Fiecare răspuns vine cu o explicație detaliată despre securitate cibernetică.</p>
+          </div>
+        </div>
+      </div>
+      <p class="rules-total">
+        🏁 Total: <strong>15 situații</strong> de securitate cibernetică de trecut!
+      </p>
+    </div>
+
+    <!-- TOP SCORURI PREVIEW pe pagina de start -->
+    <div class="preview-leaderboard">
+      <h3 class="lb-preview-title">🏆 Top Agenți</h3>
+      <!-- Completat dinamic de JavaScript -->
+      <div id="previewLeaderboard" class="preview-lb-list">
+        <p class="loading-text">Se încarcă clasamentul...</p>
+      </div>
+    </div>
+
+  </div><!-- end .start-container -->
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCRIPT-URI JAVASCRIPT
+  ═══════════════════════════════════════════════════════════ -->
+  <!-- api.js trebuie încărcat primul (game-start.js depinde de el) -->
+  <script src="js/api.js"></script>
+  
+  <script>
+    // Câteva puncte statice discrete pe fundal (nu animație agresivă)
+    const canvas = document.getElementById('startCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // Desenăm o singură dată — puncte fixe, discrete
+    (function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const colors = ['#00d4ff', '#0055ff', '#7b2fff'];
+      for (let i = 0; i < 80; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const r = Math.random() * 1.5 + 0.3;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+        ctx.globalAlpha = Math.random() * 0.4 + 0.1;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    })();
+
+    window.addEventListener('resize', () => {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // ─────────────────────────────────────────────────────────
+    // Verificare status server și afișare clasament
+    // ─────────────────────────────────────────────────────────
+    async function initStartPage() {
+      // Verificăm dacă serverul e activ
+      const isOnline = await window.API.checkServerStatus();
+      const statusDot = document.querySelector('.status-dot');
+      const statusText = document.querySelector('.status-text');
+
+      if (isOnline) {
+        // Server activ - afișăm punct verde
+        statusDot.classList.add('online');
+        statusText.textContent = 'Server conectat ✓';
+        loadPreviewLeaderboard();  // Încărcăm clasamentul
+      } else {
+        // Server offline - afișăm avertisment
+        statusDot.classList.add('offline');
+        statusText.textContent = 'Server offline (scorurile nu se salvează)';
+        document.getElementById('previewLeaderboard').innerHTML = 
+          '<p class="no-scores">Server offline. Pornește serverul pentru clasament.</p>';
+      }
+
+      // Restaurăm numele din sesiunea anterioară
+      const savedName = localStorage.getItem('cyberRunPlayer');
+      if (savedName) {
+        document.getElementById('playerName').value = savedName;
+      }
+    }
+
+    // Încărcăm primele 5 scoruri pentru preview
+    async function loadPreviewLeaderboard() {
+      const result = await window.API.getLeaderboard();
+      const container = document.getElementById('previewLeaderboard');
+
+      if (!result.success || result.data.length === 0) {
+        container.innerHTML = '<p class="no-scores">Nu există scoruri încă. Fii primul!</p>';
+        return;
+      }
+
+      // Afișăm top 5
+      container.innerHTML = result.data.slice(0, 5).map((score, i) => {
+        const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}.`;
+        // escapeHtml simplu pentru securitate
+        const safeName = score.player_name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `
+          <div class="preview-score-item">
+            <span class="preview-rank">${medal}</span>
+            <span class="preview-name">${safeName}</span>
+            <span class="preview-pts">${score.score} pts</span>
+            <span class="preview-status">${score.completed ? '✅' : '💥'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Pornim inițializarea când pagina e gata
+    initStartPage();
+
+    // ─────────────────────────────────────────────────────────
+    // Funcția de start a jocului
+    // ─────────────────────────────────────────────────────────
+    function startGame() {
+      // Obținem și validăm numele
+      const nameInput = document.getElementById('playerName');
+      const playerName = nameInput.value.trim();
+
+      // Validare: verificăm că s-a introdus un nume
+      if (!playerName) {
+        // Adăugăm animație de eroare pe input
+        nameInput.classList.add('input-error');
+        nameInput.placeholder = 'Trebuie să introduci un nume!';
+        
+        // Eliminăm animația de eroare după 2 secunde
+        setTimeout(() => {
+          nameInput.classList.remove('input-error');
+          nameInput.placeholder = 'Ex: CyberHero99';
+        }, 2000);
+        return;
+      }
+
+      // Salvăm numele în localStorage pentru a-l folosi în game.html
+      // localStorage rămâne persistent chiar și după reload
+      localStorage.setItem('cyberRunPlayer', playerName);
+
+      // Navigăm la pagina de joc
+      // Adăugăm animație de tranziție înainte
+      document.body.classList.add('fade-out');
+      setTimeout(() => {
+        window.location.href = 'game.html';
+      }, 500);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    // Toggle pentru panoul de reguli
+    // ─────────────────────────────────────────────────────────
+    function toggleRules() {
+      const rulesPanel = document.getElementById('rulesPanel');
+      // classList.toggle = adaugă clasa dacă nu există, o elimină dacă există
+      rulesPanel.classList.toggle('hidden');
+      
+      // Scroll la reguli dacă sunt afișate
+      if (!rulesPanel.classList.contains('hidden')) {
+        rulesPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // Permitem Enter pentru a porni jocul
+    document.getElementById('playerName').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') startGame();  // Enter = Start
+    });
+  </script>
+
+</body>
+</html>
