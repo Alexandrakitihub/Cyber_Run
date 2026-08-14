@@ -16,9 +16,9 @@ Acest proiect a fost dezvoltat ca **prototip practic** în cadrul lucrării de l
 
 | Situație | Ce se întâmplă |
 |---|---|
-| **Răspuns corect** ✅ | Avatarul ocolește obstacolul, primești puncte maxime + un scut de protecție |
-| **Răspuns parțial** ⚠️ | Avatarul sare peste obstacol, primești puncte reduse, jocul continuă |
-| **Răspuns greșit** ❌ | Coliziune! Dacă ai scut — ești salvat. Dacă nu — Game Over |
+| **Răspuns corect**  | Avatarul ocolește obstacolul, primești puncte maxime + un scut de protecție |
+| **Răspuns parțial**  | Avatarul sare peste obstacol, primești puncte reduse, jocul continuă |
+| **Răspuns greșit**  | Coliziune! Dacă ai scut — ești salvat. Dacă nu — Game Over |
 
 ### Controale
 
